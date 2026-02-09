@@ -16,7 +16,7 @@ async function fetchUsage() {
       headers: {
         'Authorization': `Bearer ${token}`,
         'anthropic-beta': 'oauth-2025-04-20',
-        'User-Agent': 'claude-code/2.0.31'
+        'User-Agent': 'claude-code/2.1.34'
       }
     });
 

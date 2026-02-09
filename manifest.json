@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Claude Usage Tracker",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Shows your Claude Pro/Max usage limits in real-time",
   "permissions": ["storage", "alarms"],
   "host_permissions": ["https://api.anthropic.com/*"],

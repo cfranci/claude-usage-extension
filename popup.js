@@ -33,8 +33,12 @@ function showView(name) {
 
 // Format reset time
 function formatReset(isoString) {
+  if (!isoString) return 'N/A';
+
   try {
     const date = new Date(isoString);
+    if (isNaN(date.getTime())) return 'N/A';
+
     const now = new Date();
     const diff = date - now;
 
@@ -58,7 +62,7 @@ async function fetchUsage(token) {
     headers: {
       'Authorization': `Bearer ${token}`,
       'anthropic-beta': 'oauth-2025-04-20',
-      'User-Agent': 'claude-code/2.0.31'
+      'User-Agent': 'claude-code/2.1.34'
     }
   });
 
