@@ -7,7 +7,7 @@
 body {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-size: 14px;
-  width: 280px;
+  width: 300px;
   background: #1a1a1a;
   color: #e0e0e0;
 }
@@ -31,10 +31,14 @@ h2 {
 }
 
 .usage-item {
+  padding: 8px 0;
+}
+
+.usage-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 8px 0;
+  margin-bottom: 4px;
 }
 
 .usage-item .label {
@@ -44,15 +48,69 @@ h2 {
 .usage-item .value {
   font-weight: 600;
   color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Color-coded usage values */
+.usage-item .value.level-low {
+  color: #81c784;
+}
+
+.usage-item .value.level-mid {
+  color: #ffb74d;
+}
+
+.usage-item .value.level-high {
+  color: #e57373;
 }
 
 .usage-item.small {
   font-size: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .usage-item.small .value {
   font-weight: 400;
   color: #888;
+}
+
+/* Progress bars */
+.progress-bar {
+  width: 100%;
+  height: 6px;
+  background: #2a2a2a;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.4s ease, background-color 0.4s ease;
+  width: 0%;
+  background: #81c784;
+}
+
+.progress-fill.level-low {
+  background: #81c784;
+}
+
+.progress-fill.level-mid {
+  background: #ffb74d;
+}
+
+.progress-fill.level-high {
+  background: #e57373;
+}
+
+/* Reset time text under progress bar */
+.reset-text {
+  display: block;
+  font-size: 11px;
+  color: #666;
+  margin-top: 2px;
 }
 
 hr {
@@ -78,8 +136,13 @@ button {
   transition: background 0.2s;
 }
 
-button:hover {
+button:hover:not(:disabled) {
   background: #3a3a3a;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 button.danger {
@@ -156,8 +219,20 @@ textarea:focus {
 
 .error-msg {
   color: #e57373;
+  margin-bottom: 8px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.error-detail {
+  color: #999;
+  font-size: 12px;
   margin-bottom: 12px;
   text-align: center;
+}
+
+.error-detail:empty {
+  display: none;
 }
 
 #error button {
@@ -170,4 +245,29 @@ textarea:focus {
   display: block;
   width: 100%;
   margin-bottom: 8px;
+}
+
+/* Setup status message (token validation feedback) */
+.setup-status {
+  font-size: 12px;
+  margin-top: 8px;
+  text-align: center;
+  padding: 6px;
+  border-radius: 4px;
+}
+
+.setup-status.hidden {
+  display: none;
+}
+
+.setup-status.validating {
+  color: #888;
+}
+
+.setup-status.error {
+  color: #e57373;
+}
+
+.setup-status.success {
+  color: #81c784;
 }

@@ -21,26 +21,50 @@
         <code>~/.config/claude/credentials.json</code>
       </p>
       <button id="save-token">Save Token</button>
+      <p id="setup-status" class="setup-status hidden"></p>
     </div>
 
     <!-- Usage View -->
-    <div id="usage" class="view hidden">
+    <div id="usage" class="view hidden" role="main" aria-label="Usage overview">
       <div class="usage-item">
-        <span class="label">5-hour</span>
-        <span id="five-hour" class="value">--</span>
+        <div class="usage-header">
+          <span class="label">5-hour</span>
+          <span id="five-hour" class="value">--</span>
+        </div>
+        <div class="progress-bar" role="progressbar" aria-label="5-hour usage">
+          <div id="five-hour-bar" class="progress-fill"></div>
+        </div>
+        <span id="five-hour-reset" class="reset-text"></span>
       </div>
       <div class="usage-item">
-        <span class="label">Weekly</span>
-        <span id="weekly" class="value">--</span>
+        <div class="usage-header">
+          <span class="label">Weekly</span>
+          <span id="weekly" class="value">--</span>
+        </div>
+        <div class="progress-bar" role="progressbar" aria-label="Weekly usage">
+          <div id="weekly-bar" class="progress-fill"></div>
+        </div>
+        <span id="weekly-reset" class="reset-text"></span>
       </div>
       <div class="usage-item">
-        <span class="label">Sonnet</span>
-        <span id="sonnet" class="value">--</span>
+        <div class="usage-header">
+          <span class="label">Sonnet</span>
+          <span id="sonnet" class="value">--</span>
+        </div>
+        <div class="progress-bar" role="progressbar" aria-label="Sonnet usage">
+          <div id="sonnet-bar" class="progress-fill"></div>
+        </div>
+        <span id="sonnet-reset" class="reset-text"></span>
       </div>
       <hr>
       <div class="usage-item">
-        <span class="label">Extra</span>
-        <span id="extra" class="value">--</span>
+        <div class="usage-header">
+          <span class="label">Extra</span>
+          <span id="extra" class="value">--</span>
+        </div>
+        <div class="progress-bar" role="progressbar" aria-label="Extra usage">
+          <div id="extra-bar" class="progress-fill"></div>
+        </div>
       </div>
       <hr>
       <div class="usage-item small">
@@ -48,14 +72,14 @@
         <span id="updated" class="value">--</span>
       </div>
       <div class="actions">
-        <button id="refresh">Refresh</button>
-        <select id="interval">
+        <button id="refresh" aria-label="Refresh usage data">Refresh</button>
+        <select id="interval" aria-label="Auto-refresh interval">
           <option value="60">1 min</option>
           <option value="300" selected>5 min</option>
           <option value="1800">30 min</option>
           <option value="3600">1 hour</option>
         </select>
-        <button id="settings" class="icon-btn" title="Settings">⚙️</button>
+        <button id="settings" class="icon-btn" title="Settings" aria-label="Open settings">⚙️</button>
       </div>
     </div>
 
@@ -72,8 +96,9 @@
     </div>
 
     <!-- Error -->
-    <div id="error" class="view hidden">
-      <p class="error-msg">Failed to fetch usage</p>
+    <div id="error" class="view hidden" role="alert">
+      <p id="error-title" class="error-msg">Failed to fetch usage</p>
+      <p id="error-detail" class="error-detail"></p>
       <button id="retry">Retry</button>
       <button id="reauth">Re-enter Token</button>
     </div>
